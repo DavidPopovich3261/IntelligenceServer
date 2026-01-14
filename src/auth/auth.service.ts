@@ -17,7 +17,7 @@ export class AuthService {
 
   async register(user:Userdto) {
     const passwordhash = await bcrypt.hash(user.password, 10);
-    return await this.userModel.create<users>({ name: user.username, password: passwordhash })
+    return await this.userModel.create<users>({ username: user.username, password: passwordhash })
   }
 
   async signIn(username: string, pass: string,): Promise<{ access_token: string }> {

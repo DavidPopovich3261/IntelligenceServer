@@ -12,6 +12,8 @@ import {
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { Userdto } from './auth.DTO';
+import { AuthGuard  } from './auth.guard';
+
 
 @Controller('auth')
 export class AuthController {
@@ -30,7 +32,7 @@ export class AuthController {
     return this.AuthService.signIn(signInDto.username, signInDto.password);
   }
 
-  @UseGuards()
+  @UseGuards(AuthGuard)
   @Get('profile')
   getProfile(@Request() req) {
     return req.user;
