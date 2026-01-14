@@ -1,7 +1,6 @@
 
 import { Module } from '@nestjs/common';
 import { SequelizeModule } from '@nestjs/sequelize';
-import { AuthModule } from 'src/auth/auth.module';
 
 @Module({
   imports: [
@@ -15,7 +14,7 @@ import { AuthModule } from 'src/auth/auth.module';
       autoLoadModels: true,
       synchronize: true, 
     }),
-    AuthModule,    
   ],
+  exports: [SequelizeModule],
 })
 export class DatabaseModule {}
