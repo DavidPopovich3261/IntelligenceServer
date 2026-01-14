@@ -31,9 +31,11 @@
 $ cd db
 $ docker compose up -d
 $ npm install class-validator
+$ npm install class-transformer
 $ npm i @nestjs/jwt 
 $ npm i bcrypt
-$ npm i --save @nestjs/sequelize sequelize-typescript sequelize
+$ npm install mysql2 
+$ npm i --save @nestjs/sequelize sequelize-typescript sequelize 
 $ npm install
 ```
 
